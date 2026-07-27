@@ -1,0 +1,67 @@
+{
+  "solvers": {
+    "SymLQA": {
+      "gamma": 0.03,
+      "learning_rate": 0.3,
+      "init_scale": 0.1
+    },
+    "Native LQA": {
+      "optimizer": "momentum",
+      "gamma": 10.0,
+      "learning_rate": 0.1,
+      "init_scale": 1.0,
+      "momentum": 0.99,
+      "gauge_strength": 0.0,
+      "gauge_direction": -1.0
+    },
+    "Gauged LQA": {
+      "optimizer": "momentum",
+      "gamma": 10.0,
+      "learning_rate": 0.01,
+      "init_scale": 1.0,
+      "momentum": 0.99,
+      "gauge_strength": 0.0001,
+      "gauge_direction": -1.0
+    },
+    "Primal SA": {
+      "temperature_start": 5.0,
+      "temperature_end": 0.02
+    },
+    "Dual SA": {
+      "temperature_start": 3.0,
+      "temperature_end": 0.02
+    }
+  },
+  "protocols": {
+    "quick": {
+      "regular": {"4": 1},
+      "irregular": {"4": 1},
+      "batch_size": 4,
+      "steps": 150,
+      "loop_density": 2.0,
+      "weak_ratio": 0.95,
+      "field_strength": 0.01
+    },
+    "paper": {
+      "regular": {"8": 10, "12": 10, "16": 10, "24": 5, "32": 3},
+      "irregular": {"12": 10},
+      "batch_size": 16,
+      "steps": 500,
+      "loop_density": 2.0,
+      "weak_ratio": 0.95,
+      "field_strength": 0.01
+    },
+    "regimes": {
+      "size": 8,
+      "instances": 10,
+      "batch_size": 16,
+      "steps": 500,
+      "regimes": [
+        {"name": "low", "loop_density": 0.5, "weak_ratio": 0.80, "field_strength": 0.05},
+        {"name": "medium", "loop_density": 1.0, "weak_ratio": 0.90, "field_strength": 0.02},
+        {"name": "high", "loop_density": 2.0, "weak_ratio": 0.95, "field_strength": 0.01},
+        {"name": "dense", "loop_density": 3.0, "weak_ratio": 0.98, "field_strength": 0.005}
+      ]
+    }
+  }
+}
